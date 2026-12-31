@@ -23,3 +23,7 @@ logs/
 *.tmp
 .DS_Store
 devseek-project.zip
+
+# Vercel CLI link files
+.vercel
+.env*

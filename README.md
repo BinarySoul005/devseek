@@ -10,13 +10,14 @@ every score. Recent searches are cached in memory and every search is logged wit
 personal data; a scheduled GitHub Actions workflow re-crawls and rebuilds the index
 each week.
 
-It runs on free services only: Render's free web service for the API, Render's static
-site for the page, and GitHub Actions for checks and the weekly refresh. There is no
-database server: the finished index is a read-only file shipped with the API.
+It runs on free services only: Vercel for the API (one FastAPI function) and the
+static page, with Render as a documented alternative, and GitHub Actions for checks
+and the weekly refresh. There is no database server: the finished index is a
+read-only file shipped with the API.
 
 | | |
 | --- | --- |
-| **Live demo** | Not deployed yet — follow [Deploy on Render](#deploy-on-render-free) to publish it (about five minutes). |
+| **Live demo** | Page: https://devseek-web.vercel.app · API: https://devseek-api.vercel.app/api/health |
 | **Index** | 561 pages from 12 documentation sites, 34,149 terms, 254,166 postings, 24.7 MB, built 2026-12-24 |
 | **Tests** | 101 tests pass in about 13 s (pytest), including 30 labelled relevance queries |
 | **Relevance** | Precision@5 0.280, Recall@5 0.900, MRR@10 0.918 on 30 labelled queries (27 of 30 at rank 1) |
@@ -699,15 +700,17 @@ Vercel hosts the page as a static Vite site and the API as one FastAPI function.
 Use two projects from the same repository, because the page and the API have
 different root directories.
 
+Live: page https://devseek-web.vercel.app, API https://devseek-api.vercel.app.
+
 | Project | Root Directory | Framework | Environment variables |
 | --- | --- | --- | --- |
-| `devseek-api` | `.` (the repository root) | FastAPI (auto-detected from `app.py` and `requirements.txt`) | `QUERY_LOG_PATH=off`; `CORS_ORIGINS=https://<web-project>.vercel.app` (or `*`) |
-| `devseek-web` | `web` | Vite (auto-detected) | `VITE_API_URL=https://<api-project>.vercel.app` (no trailing slash) |
+| `devseek-api` | repository root | FastAPI (auto-detected from `app.py` and `requirements.txt`) | `QUERY_LOG_PATH=off`; `CORS_ORIGINS=https://devseek-web.vercel.app` |
+| `devseek-web` | `web` in the Vercel dashboard | Vite (auto-detected) | `VITE_API_URL=https://devseek-api.vercel.app` (no trailing slash) |
 
-Steps:
+Steps (dashboard, with the repository linked in Vercel):
 
 1. Push the repository to GitHub and merge it into the branch you deploy (usually `main`).
-2. In Vercel: **Add New → Project**, pick the repository, set Root Directory to `.`,
+2. In Vercel: **Add New → Project**, pick the repository, leave Root Directory empty,
    and deploy. `app.py` is the entrypoint; `vercel.json` adds `data/index.sqlite` to
    the function and removes tests, docs and the page from the bundle. Open
    `https://<api-project>.vercel.app/api/health` and check for `"status": "ok"`.
@@ -715,6 +718,23 @@ Steps:
    `web`, and set `VITE_API_URL` to the API URL from step 2 in Production and Preview.
    Deploy, then open the page URL and run a search.
 4. Put the page URL in the **Live demo** link at the top of this README.
+
+Steps (Vercel CLI, no Git connection needed):
+
+```bash
+npm i -g vercel
+vercel login
+# API: run in the repository root
+vercel link --yes --project devseek-api
+vercel deploy --prod --yes
+# Page: run in the web folder, with the project Root Directory left empty
+cd web
+vercel link --yes --project devseek-web
+vercel deploy --prod --yes
+```
+
+Set the env vars in the Vercel dashboard (or when you create the project with the
+API). The live projects were deployed this way from a terminal with `VERCEL_TOKEN`.
 
 Notes:
 
@@ -729,8 +749,12 @@ Notes:
   trailing slash, for the final setup.
 - The first request to a new function instance opens the 24.7 MB index and can take
   a few seconds. Later requests on the same instance are fast.
-- Pushing a new `data/index.sqlite` starts a new API deployment. The web project does
-  not need a new build unless the page code or `VITE_API_URL` changed.
+- The live projects are not linked to GitHub yet, because the Vercel account has no
+  GitHub login connection. Pushes do not start a Vercel deploy. Run
+  `vercel deploy --prod --yes` again in the repository root (API) or in `web`
+  (page) after a change, or add the GitHub connection and link the projects to get
+  deploys on push. The web project does not need a new build unless the page code,
+  logo or `VITE_API_URL` changes.
 - Vercel's Hobby plan is for personal, non-commercial projects. A portfolio fits.
 
 ## Deploy on Render (free)
