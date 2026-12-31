@@ -18,6 +18,7 @@ read-only file shipped with the API.
 | | |
 | --- | --- |
 | **Live demo** | Page: https://devseek-web.vercel.app · API: https://devseek-api.vercel.app/api/health |
+| **Demo video** | [docs/devseek-demo.mp4](docs/devseek-demo.mp4) — 30 s, 1080p, no sound: home, autocomplete, results, “Why this result?”, dark theme and phone layout |
 | **Index** | 561 pages from 12 documentation sites, 34,149 terms, 254,166 postings, 24.7 MB, built 2026-12-24 |
 | **Tests** | 101 tests pass in about 13 s (pytest), including 30 labelled relevance queries |
 | **Relevance** | Precision@5 0.280, Recall@5 0.900, MRR@10 0.918 on 30 labelled queries (27 of 30 at rank 1) |
