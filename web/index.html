@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="DevSeek searches programming documentation with its own inverted index: BM25 ranking, title boost, word proximity, PageRank, exact phrase search, typo fixes, autocomplete and site filters."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fbfaf8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      // Pick the saved theme, or follow the system setting on the first visit.
+      ;(function () {
+        var dark = false
+        try {
+          var saved = localStorage.getItem('devseek-theme')
+          dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches
+        } catch (error) {
+          dark = false
+        }
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+      })()
+    </script>
+    <title>DevSeek — programming documentation search</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

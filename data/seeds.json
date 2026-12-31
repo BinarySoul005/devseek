@@ -1,0 +1,16 @@
+[
+  {"url": "https://docs.python.org/3/tutorial/", "scope": "/3/tutorial/", "max_pages": 30},
+  {"url": "https://docs.python.org/3/library/", "scope": "/3/library/", "max_pages": 95},
+  {"url": "https://fastapi.tiangolo.com/tutorial/", "scope": "/tutorial/", "max_pages": 70},
+  {"url": "https://flask.palletsprojects.com/en/stable/", "scope": "/en/stable/", "max_pages": 55},
+  {"url": "https://docs.pytest.org/en/stable/", "scope": "/en/stable/", "max_pages": 35},
+  {"url": "https://react.dev/learn", "scope": "/learn/", "max_pages": 55},
+  {"url": "https://docs.djangoproject.com/en/6.1/intro/", "scope": "/en/6.1/intro/", "max_pages": 16},
+  {"url": "https://docs.djangoproject.com/en/6.1/topics/", "scope": "/en/6.1/topics/", "max_pages": 45},
+  {"url": "https://vite.dev/guide/", "scope": "/guide/", "max_pages": 25},
+  {"url": "https://pydantic.dev/docs/validation/latest/", "scope": "/docs/validation/latest/", "max_pages": 45},
+  {"url": "https://numpy.org/doc/stable/user/", "scope": "/doc/stable/user/", "max_pages": 35},
+  {"url": "https://pandas.pydata.org/docs/user_guide/", "scope": "/docs/user_guide/", "max_pages": 35},
+  {"url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide", "scope": "/en-US/docs/Web/JavaScript/Guide/", "max_pages": 35},
+  {"url": "https://www.sqlite.org/docs.html", "scope": "/", "max_pages": 30}
+]

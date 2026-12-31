@@ -1,0 +1,25 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node
+web/node_modules/
+web/dist/
+web/.env
+
+# Crawler output that is rebuilt locally (the finished index is shipped on purpose)
+data/crawl.log
+data/crawl.pid
+data/crawl_state.sqlite*
+data/corpus/pages.jsonl
+
+# Query log written by the API at run time (no personal data, local only)
+data/query_log.jsonl
+logs/
+
+# Misc
+*.tmp
+.DS_Store
+devseek-project.zip

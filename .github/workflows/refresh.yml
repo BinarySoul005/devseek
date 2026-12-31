@@ -1,0 +1,55 @@
+name: Refresh index
+
+# Re-crawls the documentation sites, rebuilds the index and commits the new
+# SQLite file. Render deploys the new commit (auto-deploy on push), so the live
+# site gets fresh pages without manual work.
+#
+# Note: GitHub switches off scheduled workflows in a public repository after
+# 60 days without repository activity. Run this workflow by hand once in a
+# while if nobody pushes to the repository.
+
+on:
+  schedule:
+    - cron: "17 3 * * 1" # Every Monday at 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    name: Re-crawl, rebuild and publish the index
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install crawler and indexer dependencies
+        run: pip install -r requirements.txt
+
+      - name: Crawl documentation sites
+        run: |
+          python -m docsearch.crawler \
+            --seeds data/seeds.json \
+            --out data/corpus/pages.jsonl \
+            --state data/crawl_state.sqlite \
+            --max-pages 700 --delay 0.4
+
+      - name: Build the index
+        run: python -m docsearch.indexer --corpus data/corpus/pages.jsonl --out data/index.sqlite
+
+      - name: Commit the new index (starts the Render deploy)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/index.sqlite
+          if git diff --cached --quiet; then
+            echo "Index unchanged; nothing to commit."
+          else
+            git commit -m "Refresh search index"
+            git push
+          fi
