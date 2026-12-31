@@ -18,7 +18,7 @@ read-only file shipped with the API.
 | | |
 | --- | --- |
 | **Live demo** | Page: https://devseek-web.vercel.app · API: https://devseek-api.vercel.app/api/health |
-| **Demo video** | [docs/devseek-demo.mp4](docs/devseek-demo.mp4) — 30 s, 1080p, no sound: home, autocomplete, results, “Why this result?”, dark theme and phone layout |
+| **Demo video** | [Play the demo](https://github.com/user-attachments/assets/7a06f118-9438-4012-90f2-7e47ff68de56) — 30 s, 1080p, no sound: home, autocomplete, results, “Why this result?”, dark theme and phone layout. The file is also in [docs/devseek-demo.mp4](docs/devseek-demo.mp4). |
 | **Index** | 561 pages from 12 documentation sites, 34,149 terms, 254,166 postings, 24.7 MB, built 2026-12-24 |
 | **Tests** | 101 tests pass in about 13 s (pytest), including 30 labelled relevance queries |
 | **Relevance** | Precision@5 0.280, Recall@5 0.900, MRR@10 0.918 on 30 labelled queries (27 of 30 at rank 1) |
@@ -27,6 +27,10 @@ read-only file shipped with the API.
 ![DevSeek search results for “list comprehension” with the Why this result panel open](docs/screenshot-results.png)
 
 *Results for `list comprehension` in the light theme, with the score breakdown open (BM25, title boost, word proximity, PageRank). The header button switches to the dark theme, shown in [dark theme](docs/screenshot-dark.png). More: [start page](docs/screenshot-home.png) · [autocomplete](docs/screenshot-autocomplete.png) · [phone layout](docs/screenshot-phone.png).*
+
+**Demo video** — 30 s, 1080p, no sound: home, autocomplete, results, “Why this result?”, dark theme and phone layout. Press play to watch it here.
+
+https://github.com/user-attachments/assets/7a06f118-9438-4012-90f2-7e47ff68de56
 
 ## Contents
 
